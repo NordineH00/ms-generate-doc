@@ -1,4 +1,3 @@
-
 import { NestFactory } from '@nestjs/core';
 import { Transport, MicroserviceOptions } from '@nestjs/microservices';
 import { AppModule } from './app.module';
@@ -9,10 +8,12 @@ async function bootstrap() {
     {
       transport: Transport.NATS,
       options: {
-    servers: [`nats://${process.env.NATS_DNS}:${process.env.NATS_PORT}`],
-  },
+        servers: [process.env.NATS_URL || 'nats://nats:4222'],
+      },
     },
   );
+
   await app.listen();
+  console.log('Microservice ms-generate-doc connecté à NATS');
 }
 bootstrap();

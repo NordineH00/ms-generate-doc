@@ -26,19 +26,12 @@
 A NestJS microservice for generating documents (CVs, letters, invoices) with templates and subtemplates, using MongoDB and NATS. Includes a Gateway for HTTP access.
 ## Project setup
 
-## Nats
-
-Start NATS with Docker Compose (provided in the repo):
-
-```bash
-$ docker-compose up -d
-```
 
 ## Microservice
 
 ```bash
 $ cd ms-generate-doc
-  npm install
+
 ```
 
 ## .env specification
@@ -47,15 +40,19 @@ Create a .env file at the root of the project. You can use the provided .env.exa
 
 ```bash
 
-NATS_DNS=127.0.0.1
-NATS_PORT=4222
+# NATS
+NATS_URL=nats://nats:4222
 
-MONGO_DB=mongodb://root:root@localhost:27017/docgen?authSource=admin
+# MongoDB
+MONGO_DB=mongodb://root:root@mongo:27017/docgen?authSource=admin
 
 
 ```
 ## Running the microservice
 
+## Local development (optional)
+
+If you want to run the service locally without Docker:
 ```bash
 # Development mode
 $ npm run start
@@ -65,6 +62,31 @@ $ npm run start:dev
 
 
 ```
+Make sure that NATS and MongoDB are accessible according to your .env file.
+
+## Using Docker (recommended)
+
+Run the microservice along with MongoDB and NATS using Docker Compose:
+```bash
+# Build images and start all services
+docker-compose up --build
+
+
+```
+Microservice will automatically connect to NATS and MongoDB based on .env.
+
+Logs can be monitored with:
+```bash
+docker logs -f ms-generate-doc
+
+```
+To stop and remove all containers and volumes:
+
+```bash
+docker-compose down -v
+
+```
+
 
 ## Gateway
 
