@@ -37,9 +37,12 @@ export class DocumentsService {
     return doc;
   }
 
-  async remove(id: string): Promise<void> {
-    await this.documentModel.findByIdAndDelete(id);
-  }
+  async remove(id: string): Promise<{ success: boolean }> {
+  const doc = await this.documentModel.findByIdAndDelete(id);
+  if (!doc) throw new NotFoundException(`Document ${id} non trouvé`);
+  return { success: true }; // <-- renvoie un élément
+}
+
 
   // Méthode interne pour générer le rendu HTML en fusionnant template + subtemplates
  private async generateRendered(doc: Document): Promise<string> {
